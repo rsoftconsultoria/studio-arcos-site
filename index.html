@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Arcos | Arquitetura Contemporanea</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--stone:#78716c;--warm:#a8a29e;--dark:#1c1917;--bg:#fafaf9;--surface:#fff;--text:#292524;--text-muted:#78716c;--accent:#b91c1c;--border:#e7e5e4;--font-display:'Fraunces',Georgia,serif;--font-body:'Work Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 0;transition:all .3s}
+.nav.scrolled{background:rgba(250,250,249,.97)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;color:var(--dark);font-weight:300;letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--text-muted);font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
+.nav-mobile{display:none;background:none;border:none;color:var(--dark);cursor:pointer;min-height:44px;min-width:44px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 0}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5rem);font-weight:300;line-height:1.1;color:var(--dark);margin-bottom:2rem}
+.hero h1 em{font-style:normal;font-weight:600;color:var(--accent)}
+.hero p{font-size:1.25rem;color:var(--text-muted);max-width:500px;margin-bottom:3rem;font-weight:300}
+.hero-line{width:80px;height:1px;background:var(--accent);margin-bottom:2rem}
+section{padding:6rem 0}
+.section-tag{font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--stone);margin-bottom:.75rem}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.75rem);font-weight:300;color:var(--dark);margin-bottom:1.5rem}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem}
+.project-card{position:relative;aspect-ratio:4/3;background:var(--dark);border-radius:4px;overflow:hidden;display:flex;align-items:flex-end;padding:2rem;transition:all .5s}
+.project-card:hover{transform:scale(1.02)}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7))}
+.project-card .content{position:relative;z-index:2;color:#fff}
+.project-card h3{font-family:var(--font-display);font-size:1.25rem;font-weight:400}
+.project-card p{font-size:.8125rem;opacity:.7}
+.project-card .tag{display:inline-block;font-size:.6875rem;text-transform:uppercase;letter-spacing:.1em;color:var(--warm);margin-bottom:.5rem}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+.process-step{text-align:center;padding:1.5rem}
+.process-step .num{font-family:var(--font-display);font-size:2.5rem;color:var(--accent);font-weight:300;line-height:1}
+.process-step h3{font-size:.9375rem;font-weight:600;margin:.75rem 0 .5rem;color:var(--dark)}
+.process-step p{font-size:.8125rem;color:var(--text-muted)}
+.contact{text-align:center}
+.contact h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--dark);margin-bottom:1rem}
+.contact p{color:var(--text-muted);margin-bottom:2rem}
+.btn-dark{display:inline-flex;align-items:center;gap:.5rem;background:var(--dark);color:#fff;padding:.875rem 2rem;font-weight:500;border:none;border-radius:2px;cursor:pointer;min-height:44px;transition:all .3s;text-transform:uppercase;letter-spacing:.05em;font-size:.875rem}
+.btn-dark:hover{background:var(--accent)}
+footer{padding:3rem 0;text-align:center;color:var(--text-muted);font-size:.8125rem;border-top:1px solid var(--border)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:768px){.nav-links{display:none}.nav-mobile{display:flex}.projects-grid,.process-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Navegacao"><div class="container nav-inner">
+<a href="#" class="nav-logo">Arcos</a>
+<ul class="nav-links" role="list"><li><a href="#projetos">Projetos</a></li><li><a href="#processo">Processo</a></li><li><a href="#contato">Contato</a></li></ul>
+<button class="nav-mobile" aria-label="Menu"><i data-lucide="menu" style="width:24px;height:24px"></i></button>
+</div></nav>
+<header class="hero"><div class="container">
+<div class="hero-line" role="presentation"></div>
+<h1>Espacos que <em>inspiram</em> a vida</h1>
+<p>Arquitetura contemporanea brasileira. Cada projeto e uma narrativa unica entre forma, funcao e emocao.</p>
+<button class="btn-dark"><i data-lucide="arrow-right" aria-hidden="true" style="width:16px;height:16px"></i> Ver Portfolio</button>
+</div></header>
+<section id="projetos" class="reveal"><div class="container">
+<p class="section-tag">Portfolio</p>
+<h2 class="section-title">Projetos Selecionados</h2>
+<div class="projects-grid">
+<div class="project-card"><div class="content"><p class="tag">Residencial</p><h3>Casa Ipanema</h3><p>Rio de Janeiro, 2025</p></div></div>
+<div class="project-card"><div class="content"><p class="tag">Comercial</p><h3>Hub Faria Lima</h3><p>Sao Paulo, 2024</p></div></div>
+<div class="project-card"><div class="content"><p class="tag">Cultural</p><h3>Galeria Horizonte</h3><p>Belo Horizonte, 2025</p></div></div>
+<div class="project-card"><div class="content"><p class="tag">Hospitality</p><h3>Hotel Serra Verde</h3><p>Campos do Jordao, 2025</p></div></div>
+</div>
+</div></section>
+<section id="processo" class="reveal"><div class="container">
+<p class="section-tag">Metodologia</p>
+<h2 class="section-title">Nosso Processo</h2>
+<div class="process-grid">
+<div class="process-step"><p class="num">01</p><h3>Escuta</h3><p>Entendemos sonhos, necessidades e contexto do terreno.</p></div>
+<div class="process-step"><p class="num">02</p><h3>Conceito</h3><p>Criamos a narrativa espacial que guiara o projeto.</p></div>
+<div class="process-step"><p class="num">03</p><h3>Projeto</h3><p>Desenvolvimento tecnico com BIM e realidade virtual.</p></div>
+<div class="process-step"><p class="num">04</p><h3>Obra</h3><p>Acompanhamento total ate a entrega das chaves.</p></div>
+</div>
+</div></section>
+<section id="contato" class="contact reveal"><div class="container">
+<h2>Vamos criar juntos</h2>
+<p>Conte-nos sobre seu projeto. Cada conversa e o inicio de algo extraordinario.</p>
+<button class="btn-dark"><i data-lucide="mail" aria-hidden="true" style="width:16px;height:16px"></i> Iniciar Conversa</button>
+</div></section>
+<footer role="contentinfo"><div class="container"><p>2026 Studio Arcos Arquitetura. CAU A123456-7</p></div></footer>
+<script>document.addEventListener('DOMContentLoaded',()=>{if(typeof lucide!=='undefined')lucide.createIcons();const nav=document.querySelector('.nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)},{passive:true});if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target)}})},{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}});</script>
+</body></html>
